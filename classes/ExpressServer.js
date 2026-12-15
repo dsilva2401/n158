@@ -109,6 +109,22 @@ let ExpressServer = exports.ExpressServer = /*#__PURE__*/function () {
       if (routeData.staticsPath) {
         this.routersMap[routerName].use(routeData.path, _express.default.static(routeData.staticsPath));
       }
+      // Handler that also covers every path below routeData.path. Statics are mounted with
+      // router.use (prefix match) but regular handlers with router[method] (exact match), so a
+      // guard in front of a staticsPath needs this to protect the files under it
+      // (/app/index.html, /app/main.bundle.js, ...), not only /app itself.
+      else if (routeData.includeSubpaths) {
+        var method = routeData.method.toUpperCase();
+        var handler = routeData.handler;
+        this.routersMap[routerName].use(routeData.path, function (req, res, next) {
+          // HEAD is answered by GET routes and by express.static, so guard it as GET
+          if (req.method === method || method === 'GET' && req.method === 'HEAD') {
+            handler(req, res, next);
+            return;
+          }
+          next();
+        });
+      }
       // Regular handler
       else {
         this.routersMap[routerName][routeData.method.toLowerCase()](routeData.path, routeData.handler);

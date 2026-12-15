@@ -109,6 +109,8 @@ export class ProcessHandler {
                             pipelineItemData,
                             routeData
                         )
+                        // Also run this step for every path below routeData.path (see ExpressServer.addRoute)
+                        handlerSetup.includeSubpaths = !!pipelineItemData.includeSubpaths;
                     }
                     server.addRoute(routerData.name, handlerSetup);
                 });

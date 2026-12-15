@@ -137,6 +137,8 @@ let ProcessHandler = exports.ProcessHandler = /*#__PURE__*/function () {
               handlerSetup.staticsPath = pipelineItemData.staticsPath;
             } else {
               handlerSetup.handler = _this3._resolveHandler(pipelineItemData, routeData);
+              // Also run this step for every path below routeData.path (see ExpressServer.addRoute)
+              handlerSetup.includeSubpaths = !!pipelineItemData.includeSubpaths;
             }
             server.addRoute(routerData.name, handlerSetup);
           });

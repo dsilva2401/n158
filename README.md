@@ -62,6 +62,11 @@ const { modelMongoTransaction } = require('n158/http-pipeline-handlers');
 - **Pipeline handlers** are `(context, next, finish) => {}`. `next(status, data)` stores the
   result and continues; `finish(status, data)` sends the response. A handler with
   `skipWhenErrors: true` is skipped once an earlier one set a 4xx/5xx status.
+- **Guarding a `staticsPath`**: handlers run only on the route's exact path, while a
+  `staticsPath` step serves every file below it. Give each guard step `includeSubpaths: true`
+  so it also runs for `/app/index.html`, `/app/main.bundle.js` and so on (for the route's
+  method, plus HEAD for GET). Leave it off for steps that only make sense on the page URL,
+  such as one that reads a query parameter the assets don't carry.
 - **`modelMongoTransaction`** is a pipeline handler that instantiates `params.model` with
   `params.db` and calls `params.transaction` with `params.transactionParams`. In those params,
   `&path` reads from the request (`&body`, `&params.id`, `&query`) and `%key.path` reads from a

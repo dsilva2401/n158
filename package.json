@@ -1,6 +1,6 @@
 {
   "name": "n158",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "A framework to manage servers and daemons",
   "main": "src/cli/index.js",
   "preferGlobal": true,
@@ -10,7 +10,7 @@
   "scripts": {
     "compile": "babel ./src/resources -s --out-dir .",
     "prepublishOnly": "npm run compile",
-    "test": "node test/cli-injection.test.js && node test/http-pipeline.test.js && node test/compat.test.js"
+    "test": "node test/cli-injection.test.js && node test/http-pipeline.test.js && node test/compat.test.js && node test/static-guard.test.js"
   },
   "author": "",
   "license": "ISC",
