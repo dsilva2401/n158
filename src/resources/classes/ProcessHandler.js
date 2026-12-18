@@ -84,7 +84,7 @@ export class ProcessHandler {
     
     _attachHTTPServer (name, serverSettings) {
         // Init server
-        var server = new ExpressServer();
+        var server = new ExpressServer({ bodyParser: serverSettings.bodyParser, logger: serverSettings.logger });
         this.httpServersMap[name] = {}
         this.httpServersMap[name].settings = serverSettings;
         this.httpServersMap[name].server = server;
@@ -109,6 +109,8 @@ export class ProcessHandler {
                             pipelineItemData,
                             routeData
                         )
+                        // Also run this step for every path below routeData.path (see ExpressServer.addRoute)
+                        handlerSetup.includeSubpaths = !!pipelineItemData.includeSubpaths;
                     }
                     server.addRoute(routerData.name, handlerSetup);
                 });
